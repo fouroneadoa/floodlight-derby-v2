@@ -3,7 +3,7 @@
 // goal far away, KAI #9 big in the foreground (scale 230 ≈ 40% of frame
 // height), the priced decision as the hero panel. Six info panels max.
 import { PALETTE as P, LAW, AUDIT, FORMULA, W, H } from './config.js';
-import { sky, sunDisc, stands, masts, grain, panel, text, bubble, player, ball, mulberry32 } from './draw.js';
+import { sky, sunDisc, stands, grain, panel, text, bubble, player, ball, mulberry32 } from './draw.js';
 
 export function drawFinalBall(ctx) {
   const a = AUDIT.f1;
@@ -14,11 +14,11 @@ export function drawFinalBall(ctx) {
   under.addColorStop(1, '#2A1E12');
   ctx.fillStyle = under;
   ctx.fillRect(0, 0, W, H);
-  // --- Backdrop: golden-hour sky, stands, masts, then the sun (layers: far -> near).
+  // --- Backdrop: golden-hour sky, stands, then the sun (layers: far -> near).
+  // (No masts on the cover: their heads would hide behind the side panels.)
   sky(ctx);
   stands(ctx, 168, 92, 11, 1);
   sunDisc(ctx, 500, 138, 40);
-  masts(ctx);
 
   // --- Perspective pitch: far edge narrow, near edge full width.
   ctx.save();
